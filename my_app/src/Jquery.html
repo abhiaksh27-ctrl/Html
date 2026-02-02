@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>jQuery 2-Day Crash Course (Full with Theory)</title>
+  <!-- ✅ Step 1: Include jQuery from CDN -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <style>
+    /* Basic styling */
+    .highlight { color: red; font-weight: bold; }
+    #box { width:100px; height:100px; background:skyblue; margin:10px; position:relative; }
+    body { font-family: Arial; padding: 20px; }
+    button { margin: 3px; padding: 5px 10px; }
+  </style>
+</head>
+<body>
+
+<h1>jQuery Crash Course — With Theory and Code</h1>
+
+<!-- Some content to play with -->
+<h2 id="title">Welcome to jQuery</h2>
+<p class="text">Paragraph 1</p>
+<p class="text special">Paragraph 2 (special)</p>
+
+<img src="image.png" alt="">
+<!-- Buttons for actions -->
+<button id="btn1" value="">Hide Paragraphs</button>
+<button id="btn2">Show Paragraphs</button>
+<button id="btn3">Toggle Paragraphs</button>
+<button id="btn4">Change Color</button>
+<button id="btn5">Add Class</button>
+<button id="btn6">Remove Class</button>
+<button id="btn7">Slide Toggle Box</button>
+<button id="btn8">Animate Box</button>
+<button id="btn9">Stop Animation</button>
+<button id="btn10">Load Data (AJAX)</button>
+
+<div id="box"></div>
+
+<!-- List and input for DOM manipulation -->
+<ul id="list">
+  <li>Apple</li>
+  <li>Banana</li>
+  <li>Cherry</li>
+</ul>
+
+<input type="text" id="name" placeholder="Enter name">
+<button id="addItem">Add Item</button>
+
+<!-- Result area for AJAX -->
+<div id="result" style="margin-top:10px; border:1px solid gray; padding:5px;"></div>
+
+<script>
+/* -------------------------------------------------
+   ✅ What is jQuery?
+   - A JavaScript library that simplifies DOM handling,
+     event management, animation, and AJAX.
+   - It lets you write less code and do more.
+   Syntax: $(selector).action()
+   Example: $("p").hide();  → hides all <p> tags
+------------------------------------------------- */
+
+$(document).ready(function(){  
+  // ✅ Ensures code runs after the page is fully loaded
+
+  /* ---------------------------------------
+     1️⃣ SELECTORS & BASIC ACTIONS
+     - $("p") → selects all paragraphs
+     - $("#id") → selects element by id
+     - $(".class") → selects elements by class
+  --------------------------------------- */
+  //document.getelementById("btn1")
+  $("#btn1").click(function(){
+    $("p").hide(); // hide all <p> elements
+  });
+
+  $("#btn2").click(function(){
+    $("p").show(); // show all <p> elements
+  });
+
+  $("#btn3").click(function(){
+    $("p").toggle(); // toggle visibility
+  });
+
+  /* ---------------------------------------
+     2️⃣ CSS MANIPULATION
+     - Change style directly using .css()
+  --------------------------------------- */
+  $("#btn4").click(function(){
+    $(".text").css({"color":"blue", "font-size":"18px"});
+  });
+
+  /* ---------------------------------------
+     3️⃣ CLASS HANDLING
+     - .addClass() adds a CSS class
+     - .removeClass() removes a CSS class
+     - .toggleClass() switches on/off
+  --------------------------------------- */
+  $("#btn5").click(function(){
+    $("p").addClass("highlight"); // add red bold class
+  });
+
+  $("#btn6").click(function(){
+    $("p").removeClass("highlight");
+  });
+
+  /* ---------------------------------------
+     4️⃣ EFFECTS
+     - .hide(), .show(), .toggle()
+     - .fadeIn(), .fadeOut(), .slideUp(), .slideDown()
+  --------------------------------------- */
+  $("#btn7").click(function(){
+    $("#box").slideToggle(500); // slide up/down box
+  });
+
+  /* ---------------------------------------
+     5️⃣ ANIMATION
+     - .animate({properties}, duration)
+     - moves or resizes an element smoothly
+  --------------------------------------- */
+  $("#btn8").click(function(){
+    $("#box").animate({
+      left:'250px',
+      opacity:'0.5',
+      height:'150px',
+      width:'150px'
+    }, 1000);
+  });
+
+  // stop animation immediately
+  $("#btn9").click(function(){
+    $("#box").stop();
+  });
+
+  /* ---------------------------------------
+     6️⃣ DOM MANIPULATION
+     - .text(), .html(), .val()
+     - .append(), .prepend(), .remove()
+  --------------------------------------- */
+  $("#addItem").click(function(){
+    let val = $("#name").val(); // get input value
+    if(val !== "") $("#list").append("<li>" + val + "</li>");
+    $("#name").val(""); // clear input
+  });
+
+  /* ---------------------------------------
+     7️⃣ TRAVERSING
+     - Move through HTML elements
+     - .first(), .last(), .parent(), .siblings()
+  --------------------------------------- */
+  $("p").first().css("background","lightyellow");
+  $("p").last().css("background","lightgreen");
+
+  /* ---------------------------------------
+     8️⃣ FILTER AND NOT
+     - .filter() → select specific elements
+     - .not() → exclude specific elements
+  --------------------------------------- */
+  $("p").filter(".special").css("border","2px solid orange");
+  $("p").not(".special").css("border","1px dashed gray");
+
+  /* ---------------------------------------
+     9️⃣ ATTRIBUTE METHODS
+     - .attr("name") → get attribute
+     - .attr("name", "value") → set attribute
+  --------------------------------------- */
+  $("img").attr("alt", "Sample Image (set using jQuery)");
+
+  /* ---------------------------------------
+     🔟 AJAX (Load external content)
+     - .load("url") → load data into element
+   
+  --------------------------------------- */
+  $("#btn10").click(function(){
+    $("#result").load("https://raw.githubusercontent.com/mdn/content/main/files/en-us/_wikihistory.json");
+  });
+
+  /* ---------------------------------------
+     11️⃣ FORM EVENTS
+     - .focus() → when user clicks input
+     - .blur() → when input loses focus
+  --------------------------------------- */
+  $("#name").focus(function(){
+    $(this).css("background","lightblue");
+  });
+
+  $("#name").blur(function(){
+    $(this).css("background","white");
+  });
+
+  /* ---------------------------------------
+     12️⃣ CALLBACK EXAMPLE
+     - A function that runs after an action finishes
+  --------------------------------------- */
+  $("p").hide(1000, function(){
+    // runs after hide is complete
+    $(this).show(1000);
+  });
+
+});
+</script>
+
+</body>
+</html>
